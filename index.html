@@ -58,16 +58,23 @@
         <section id="problem" class="grid md:grid-cols-2 gap-12 items-stretch">
             <div class="glass p-10 rounded-[2.5rem] flex flex-col justify-center border-l-4 border-blue-600">
                 <h2 class="text-3xl font-extrabold mb-6">Problem Statement</h2>
-                <p class="text-slate-400 leading-relaxed text-justify">To develop a machine learning-based system that predicts Formula 1 race outcomes after qualification by combining historical driver and team performance data with race-specific contextual features.</p>
+                <p class="text-slate-400 leading-relaxed text-justify">
+                    RacePred uses <b>machine learning + FastF1 session data</b> to predict the finishing
+                    order of Formula 1 races based on qualifying results and historical performance.
+                    (Scroll to the end to see live weekend predictions available on Saturday)
+                </p>
             </div>
             <div class="space-y-6">
                 <div class="glass p-7 rounded-3xl border-r-4 border-blue-500/50">
-                    <h3 class="text-blue-400 font-bold text-xs uppercase tracking-widest mb-2">Literature Review / Market Research</h3>
-                    <p class="text-sm text-slate-500 italic">Existing research and solutions for predicting Formula 1 race outcomes use methods ranging from traditional statistical models to advanced machine learning techniques such as random forests, support vector machines, neural networks, and tabular deep learning models. Some studies also explore hybrid approaches that combine relationship-based modeling, graph neural networks, and reinforcement learning for strategy optimization. While these solutions demonstrate that data-driven prediction is feasible, many focus on isolated techniques or limited feature sets, highlighting the need for integrated frameworks that combine historical performance, contextual race data, and adaptive learning for improved prediction accuracy.</p>
+                    <h3 class="text-blue-400 font-bold text-xs uppercase tracking-widest mb-2">Project Repository</h3>
+                    <p class="text-sm text-slate-500 italic">For more detailed information.</p>
+                    <a href="https://www.github.com/rihsirich25/race-pred-v2" target="_blank" class="inline-block mt-4 px-5 py-2 bg-blue-600 rounded-full text-[10px] font-black hover:bg-blue-500 transition shadow-lg shadow-blue-900/40">GITHUB REPOSITORY</a>
                 </div>
                 <div class="glass p-7 rounded-3xl border-r-4 border-purple-500/50">
-                    <h3 class="text-purple-400 font-bold text-xs uppercase tracking-widest mb-2">Research Gap / Innovation</h3>
-                    <p class="text-sm text-slate-500 italic">This project introduces a hybrid prediction approach that combines an evolving Elo-based ranking system for drivers and teams with machine learning ranking models, enabling dynamic, data-driven race outcome predictions that adapt to historical trends and real-time race conditions.<br>Accuracy of Formula 1 prediction models varies widely depending on dataset quality, prediction target (winner, podium, full ranking), and model complexity. Based on published research and public projects:<br><b>Basic statistical models:</b> ~40–55% accuracy for predicting race winners or podium finishes.<br><b>Traditional machine learning (Random Forest, SVM, Logistic Regression, etc.):</b> ~55–70% accuracy for winner/podium prediction and moderate ranking performance.<br><b>Deep learning / advanced tabular models (e.g., TabNet, Neural Networks):</b> ~60–75% accuracy in structured prediction tasks when strong feature engineering is used.<br><b>Hybrid or relationship-based models (Graph ML, ensemble systems):</b> Can reach ~70–80% accuracy for simplified prediction tasks but often struggle with full finishing order prediction due to race unpredictability.<br>It’s important to note that predicting the exact finishing order for all drivers is significantly harder, and most models show noticeably lower accuracy for full-grid ranking compared to predicting only winners or podium finishers.</p>
+                    <h3 class="text-purple-400 font-bold text-xs uppercase tracking-widest mb-2">Workflow Summary</h3>
+                    <p class="text-sm text-slate-500 italic">
+                        The complete workflow of the RacePred project — from collecting Formula 1 data to generating race predictions using machine learning.
+                    </p>
                 </div>
             </div>
         </section>
@@ -78,17 +85,17 @@
                 <div class="glass p-8 rounded-3xl text-center">
                     <i class="fas fa-database text-blue-500 text-3xl mb-4"></i>
                     <h3 class="font-bold mb-2 uppercase text-xs tracking-widest">Dataset / Input</h3>
-                    <p class="text-sm text-slate-500">Personally curated dataset of all F1 races since 2018 wiht some custom features</p>
+                    <p class="text-sm text-slate-500">FastF1 session data including qualifying results, race results, driver info, team info, and lap timing data.</p>
                 </div>
                 <div class="glass p-8 rounded-3xl text-center">
                     <i class="fas fa-microchip text-purple-500 text-3xl mb-4"></i>
                     <h3 class="font-bold mb-2 uppercase text-xs tracking-widest">Model / Architecture</h3>
-                    <p class="text-sm text-slate-500">Python with XGBoost L2R model</p>
+                    <p class="text-sm text-slate-500">XGBoost ranking model using engineered features and Elo-based strength signals.</p>
                 </div>
                 <div class="glass p-8 rounded-3xl text-center border-2 border-green-500/20 bg-green-500/5">
                     <i class="fab fa-python text-green-500 text-3xl mb-4"></i>
                     <h3 class="font-bold mb-4 uppercase text-xs tracking-widest text-green-400">Live Execution</h3>
-                    <a href="https://github.com/RishiRich25/Race-Pred" target="_blank" class="px-6 py-2 bg-green-600 rounded-full text-[10px] font-black hover:bg-green-500 transition shadow-lg shadow-green-900/40">VIEW CODE / DEMO</a>
+                    <a href="https://www.github.com/rihsirich25/race-pred-v2" target="_blank" class="px-6 py-2 bg-green-600 rounded-full text-[10px] font-black hover:bg-green-500 transition shadow-lg shadow-green-900/40">VIEW CODE / DEMO</a>
                 </div>
             </div>
         </section>
@@ -104,6 +111,198 @@
                     </div>
                     <p class="text-slate-500 text-sm italic text-justify leading-relaxed">Quantifiable outcomes and evaluation metrics compared to baselines.</p>
                 </div>
+            </div>
+        </section>
+
+        <section class="space-y-10">
+            <h2 class="text-4xl font-black text-center uppercase tracking-tight">📊 Pipeline Overview</h2>
+            <div class="glass p-8 rounded-3xl border border-white/10">
+<pre class="text-slate-400 text-sm leading-relaxed font-mono">
+FastF1 Data Collection
+        │
+        ▼
+Data Cleaning
+        │
+        ▼
+Feature Engineering
+        │
+        ▼
+Driver & Team Elo Ratings
+        │
+        ▼
+Machine Learning Model (XGBoost)
+        │
+        ▼
+Prediction Scores
+        │
+        ▼
+Sorted Finishing Order
+</pre>
+            </div>
+        </section>
+
+        <section class="grid md:grid-cols-2 gap-12">
+            <div class="glass p-8 rounded-3xl">
+                <h3 class="text-blue-400 font-bold text-xs uppercase tracking-widest mb-4">1️⃣ Data Collection</h3>
+                <p class="text-sm text-slate-500">RacePred retrieves official Formula 1 session data using the FastF1 API. This includes qualifying results, race results, driver information, team information, and lap timing data.</p>
+                <pre class="mt-4 text-xs text-slate-400 font-mono bg-white/5 p-4 rounded-xl">
+import fastf1
+
+fastf1.Cache.enable_cache("cache")
+
+session = fastf1.get_session(2024, 5, "Q")
+session.load()
+
+results = session.results
+                </pre>
+            </div>
+            <div class="glass p-8 rounded-3xl">
+                <h3 class="text-blue-400 font-bold text-xs uppercase tracking-widest mb-4">2️⃣ Data Cleaning</h3>
+                <p class="text-sm text-slate-500">Raw data from FastF1 must be cleaned and formatted before being used in a machine learning model. Typical cleaning steps include removing missing values, standardizing driver/team names, and converting results into tabular format.</p>
+                <pre class="mt-4 text-xs text-slate-400 font-mono bg-white/5 p-4 rounded-xl">
+import pandas as pd
+
+df = pd.DataFrame({
+    "Driver": results["DriverId"],
+    "Team": results["TeamId"],
+    "QualiPos": results["GridPosition"]
+})
+                </pre>
+            </div>
+            <div class="glass p-8 rounded-3xl">
+                <h3 class="text-purple-400 font-bold text-xs uppercase tracking-widest mb-4">3️⃣ Feature Engineering</h3>
+                <p class="text-sm text-slate-500">Machine learning models require numerical features. The project generates additional variables that help the model learn patterns in race outcomes.</p>
+                <pre class="mt-4 text-xs text-slate-400 font-mono bg-white/5 p-4 rounded-xl">
+def driver_elo_calc_past(elo, start_pos, finish_pos, status, k_fact, grid=19):
+    start_pos = int(start_pos)
+    expected = 1 / (1 + 10 ** ((start_pos - 10) / 10))
+    if finish_pos.isdigit():
+        finish_pos = int(finish_pos)
+    if status in ['Finished','Lapped']:
+        actual = max(0, 1 - (finish_pos - 1) / grid)
+    elif status in ["DNF"]:
+        actual = 0.0
+    else:
+        return elo
+    elo = float(elo)
+    actual = float(actual)
+    expected = float(expected)
+    return round(elo + k_fact * (actual - expected), 2)
+                </pre>
+            </div>
+            <div class="glass p-8 rounded-3xl">
+                <h3 class="text-purple-400 font-bold text-xs uppercase tracking-widest mb-4">4️⃣ Elo Ratings</h3>
+                <p class="text-sm text-slate-500">The project uses Elo ratings to estimate the relative strength of drivers and teams. Higher Elo means stronger expected performance.</p>
+                <pre class="mt-4 text-xs text-slate-400 font-mono bg-white/5 p-4 rounded-xl">
+race_df = race_df.merge(
+    driver_elo[["Driver", "Elo"]],
+    on="Driver",
+    how="left"
+).rename(columns={"Elo": "D_Elo"})
+
+race_df = race_df.merge(
+    team_elo[["Team", "Elo"]],
+    on="Team",
+    how="left"
+).rename(columns={"Elo": "T_Elo"})
+                </pre>
+            </div>
+            <div class="glass p-8 rounded-3xl">
+                <h3 class="text-green-400 font-bold text-xs uppercase tracking-widest mb-4">5️⃣ Model Training</h3>
+                <p class="text-sm text-slate-500">RacePred trains a machine learning model to learn the relationship between race features and finishing positions. The current implementation uses XGBoost.</p>
+                <pre class="mt-4 text-xs text-slate-400 font-mono bg-white/5 p-4 rounded-xl">
+from xgboost import XGBRegressor
+
+params = {
+    "objective": "rank:ndcg",
+    "eval_metric": "ndcg",
+    "learning_rate": 0.07,
+    "max_depth": 9,
+    "subsample": 0.85,
+    "colsample_bytree": 0.8,
+    "min_child_weight": 3,
+    "gamma": 0.1,
+    "reg_alpha": 0.2,
+    "reg_lambda": 1,
+    "tree_method": "hist",
+    "seed": 42
+}
+gkf = GroupKFold(n_splits=5)
+cv_ndcg = []
+best_iters = []
+
+for fold, (tr_idx, val_idx) in enumerate(
+    gkf.split(X_train, y_train, train_groups), 1
+):
+    X_tr = X_train.iloc[tr_idx]
+    y_tr = y_train.iloc[tr_idx]
+    X_val = X_train.iloc[val_idx]
+    y_val = y_train.iloc[val_idx]
+
+    tr_group_sizes = (
+        df.iloc[train_idx].iloc[tr_idx]
+        .groupby("Race_Id").size().values
+    )
+    val_group_sizes = (
+        df.iloc[train_idx].iloc[val_idx]
+        .groupby("Race_Id").size().values
+    )
+
+    dtrain = xgb.DMatrix(X_tr, label=y_tr)
+    dtrain.set_group(tr_group_sizes)
+
+    dval = xgb.DMatrix(X_val, label=y_val)
+    dval.set_group(val_group_sizes)
+
+    model = xgb.train(
+        params,
+        dtrain,
+        num_boost_round=1000,
+        evals=[(dval, "val")],
+        early_stopping_rounds=50,
+        verbose_eval=False
+    )
+
+    ndcg = float(model.eval(dval).split(":")[1])
+    cv_ndcg.append(ndcg)
+    best_iters.append(model.best_iteration)
+
+    print(f"Fold {fold} CV NDCG: {ndcg:.4f}")
+
+model.fit(X_train, y_train)
+                </pre>
+            </div>
+            <div class="glass p-8 rounded-3xl">
+                <h3 class="text-green-400 font-bold text-xs uppercase tracking-widest mb-4">6️⃣ Race Prediction</h3>
+                <p class="text-sm text-slate-500">Once qualifying is completed, the model generates predictions for the upcoming race.</p>
+                <pre class="mt-4 text-xs text-slate-400 font-mono bg-white/5 p-4 rounded-xl">
+features = df[["QualiPos", "D_Elo", "T_Elo"]]
+
+predictions = model.predict(features)
+                </pre>
+            </div>
+            <div class="glass p-8 rounded-3xl">
+                <h3 class="text-red-400 font-bold text-xs uppercase tracking-widest mb-4">7️⃣ Ranking Drivers</h3>
+                <p class="text-sm text-slate-500">The model outputs a performance score for each driver. Drivers are sorted by this score to determine the predicted finishing order.</p>
+                <pre class="mt-4 text-xs text-slate-400 font-mono bg-white/5 p-4 rounded-xl">
+df["PredictionScore"] = predictions
+
+df = df.sort_values("PredictionScore")
+
+df["PredictedPosition"] = range(1, len(df) + 1)
+                </pre>
+            </div>
+            <div class="glass p-8 rounded-3xl">
+                <h3 class="text-red-400 font-bold text-xs uppercase tracking-widest mb-4">8️⃣ Output Results</h3>
+                <p class="text-sm text-slate-500">The final result is a predicted race finishing order.</p>
+                <pre class="mt-4 text-xs text-slate-400 font-mono bg-white/5 p-4 rounded-xl">
+Predicted Race Finish
+
+P1  Max Verstappen
+P2  Charles Leclerc
+P3  Lando Norris
+P4  Lewis Hamilton
+                </pre>
             </div>
         </section>
 
